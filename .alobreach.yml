@@ -1,0 +1,16 @@
+# Alobreach configuration for this fork (every key is optional).
+ecosystem: maven
+java: 8
+# The rpm module needs rpmbuild, which the runner image does not ship.
+build: "mvn -B -ntp -DskipTests package -pl !waggle-dance-rpm"
+# Every unit and integration test except WaggleDanceIntegrationTest (12 minutes on its own, no Redis involved).
+test: "mvn -B -ntp verify -pl !waggle-dance-rpm -Dtest=!WaggleDanceIntegrationTest -Dsurefire.failIfNoSpecifiedTests=false"
+capture:
+  enabled: false
+model:
+  provider: anthropic
+  model: claude-opus-5-5
+share_outcomes: false
+limits:
+  max_files_changed: 15
+  max_lines_changed: 400
